@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import { connectDB } from './config/db.js';
 import session from 'express-session';
+import userRoute from './routes/user.routes.js';
 
 
 dotenv.config()
@@ -24,12 +25,14 @@ app.use(
 
 const PORT = process.env.PORT || 5000
 
+// routes
 
 
 app.get('/', (req,res)=>{
   res.send("Hello")
 })
 
+app.use("/api/user", userRoute)
 
 
 
